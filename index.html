@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Merve & Mehmet — Nişan Davetiyesi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF3EA;
+    --cream-deep:#F4E2D4;
+    --paper:#F7E9DC;
+    --ink:#3B2A2E;
+    --ink-soft:#8A6B63;
+    --gold:#C79A3D;
+    --gold-soft:#E7C888;
+    --rose-deep:#8C2F42;
+    --rose:#B84C5D;
+    --rose-light:#E7B9BE;
+    --sage:#8FA07C;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; transition-duration:0.01ms !important; }
+  }
+
+  html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+
+  body{
+    background:
+      radial-gradient(circle at 15% 0%, rgba(184,76,93,0.06), transparent 45%),
+      radial-gradient(circle at 90% 100%, rgba(199,154,61,0.08), transparent 50%),
+      var(--cream);
+    color:var(--ink);
+    font-family:'EB Garamond', serif;
+    overflow-x:hidden;
+    min-height:100vh;
+    position:relative;
+  }
+
+  body.locked{ overflow:hidden; height:100vh; height:100svh; }
+
+  h1,h2{ font-family:'Cormorant Garamond', serif; font-weight:400; }
+
+  body::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    opacity:0.7;
+    background-image:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><g fill='none' stroke='rgba(184,76,93,0.10)' stroke-width='1'><path d='M20,220 C20,190 40,180 55,170 C40,168 30,152 32,135'/><circle cx='32' cy='133' r='3' fill='rgba(199,154,61,0.14)'/><path d='M210,40 C210,70 190,80 175,90 C190,92 200,108 198,125'/><circle cx='198' cy='127' r='3' fill='rgba(199,154,61,0.14)'/></g></svg>");
+    background-repeat:repeat;
+  }
+
+  /* ============ ROSE SYMBOL ============ */
+  svg.defs-only{ position:absolute; width:0; height:0; overflow:hidden; }
+
+  /* ============ COVER / DOORS ============ */
+  .cover{
+    position:fixed;
+    inset:0;
+    z-index:100;
+    perspective:1800px;
+    cursor:pointer;
+  }
+  .cover.cover-hidden{ pointer-events:none; }
+
+  .door{
+    position:absolute;
+    top:0; bottom:0;
+    width:50%;
+    background:
+      radial-gradient(circle at 30% 15%, rgba(255,255,255,0.5), transparent 55%),
+      linear-gradient(160deg, var(--paper), var(--cream-deep) 70%);
+    transition: transform 1.6s cubic-bezier(.65,0,.35,1), box-shadow 1.6s ease;
+    box-shadow: inset 0 0 70px rgba(140,47,66,0.10);
+    overflow:hidden;
+  }
+  .door-left{ left:0; transform-origin:left center; border-right:1px solid rgba(140,47,66,0.22); }
+  .door-right{ right:0; transform-origin:right center; border-left:1px solid rgba(140,47,66,0.22); }
+  .cover.doors-open .door-left{ transform: rotateY(-108deg) translateZ(-40px); box-shadow: 30px 0 60px rgba(0,0,0,0.25); }
+  .cover.doors-open .door-right{ transform: rotateY(108deg) translateZ(-40px); box-shadow: -30px 0 60px rgba(0,0,0,0.25); }
+
+  .door-inner{ position:absolute; inset:14px; border:1px solid var(--gold-soft); }
+  .door-inner::after{
+    content:'';
+    position:absolute; inset:6px;
+    border:1px solid rgba(184,76,93,0.28);
+  }
+  .door-corner{ position:absolute; width:36px; height:36px; }
+  .door-corner svg{ width:100%; height:100%; }
+  .door-corner path{ fill:none; stroke:var(--gold); stroke-width:1; opacity:0.85; }
+  .door-left .door-corner.tl{ top:22px; left:22px; }
+  .door-left .door-corner.bl{ bottom:22px; left:22px; transform:scaleY(-1); }
+  .door-right .door-corner.tr{ top:22px; right:22px; transform:scaleX(-1); }
+  .door-right .door-corner.br{ bottom:22px; right:22px; transform:scale(-1,-1); }
+
+  .door-vine path{ fill:none; stroke:var(--gold); stroke-width:1; }
+  .door-vine .leaf-fill{ fill: rgba(143,160,124,0.55); stroke:none; }
+  .door-vine{ position:absolute; inset:0; opacity:0.85; }
+  .door-rose{ width:30px; height:30px; position:absolute; }
+  .door-rose .petal-outer{ fill:var(--rose); opacity:0.85; }
+  .door-rose .petal-inner{ fill:var(--rose-light); opacity:0.9; }
+  .door-rose .petal-center{ fill:var(--gold); }
+
+  .cover-emblem{
+    position:absolute;
+    top:50%; left:50%;
+    width:120px; height:120px;
+    transform:translate(-50%,-50%);
+    z-index:5;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .cover-emblem.hide{ opacity:0; transform:translate(-50%,-50%) scale(0.55); }
+  .cover-emblem .ring{
+    position:absolute; inset:0;
+    border-radius:50%;
+    border:1px solid var(--gold-soft);
+    box-shadow:0 8px 22px rgba(140,47,66,0.18), inset 0 0 0 5px var(--cream);
+    background:radial-gradient(circle at 35% 30%, #fff, var(--cream) 60%);
+  }
+  .cover-emblem .rose-big{
+    position:absolute; inset:14px;
+  }
+  .cover-emblem .petal-outer{
+    fill:var(--rose-deep);
+    opacity:0;
+    transform-box:fill-box;
+    transform-origin:center;
+    animation: petalPop 0.6s ease forwards;
+  }
+  .cover-emblem .petal-inner{
+    fill:var(--rose);
+    opacity:0;
+    transform-box:fill-box;
+    transform-origin:center;
+    animation: petalPop 0.6s ease forwards;
+  }
+  .cover-emblem .petal-center{ fill:var(--gold); opacity:0; animation:petalPop 0.5s ease forwards; animation-delay:1.5s; }
+  @keyframes petalPop{
+    from{ opacity:0; transform:scale(0.4) rotate(-8deg); }
+    to{ opacity:1; transform:scale(1) rotate(0deg); }
+  }
+
+  .cover-title{
+    position:absolute; left:50%; top:15%;
+    transform:translateX(-50%);
+    text-align:center; z-index:5;
+    color:var(--rose-deep);
+    letter-spacing:0.3em;
+    font-size:0.72rem;
+    text-transform:uppercase;
+    transition:opacity 0.4s ease;
+  }
+
+  .cover-label{
+    position:absolute; left:50%; bottom:12%;
+    transform:translateX(-50%);
+    z-index:5; text-align:center;
+    color:var(--ink-soft);
+    font-style:italic;
+    font-size:0.95rem;
+    letter-spacing:0.14em;
+    transition: opacity 0.4s ease;
+  }
+  .cover-label .tap-dot{
+    display:block; width:8px; height:8px;
+    margin:10px auto 0; border-radius:50%;
+    background:var(--rose);
+    animation: pulseDot 1.8s ease-in-out infinite;
+  }
+  @keyframes pulseDot{
+    0%,100%{ transform:scale(1); opacity:0.85; }
+    50%{ transform:scale(1.7); opacity:0.2; }
+  }
+  .cover.doors-open .cover-label,
+  .cover.doors-open .cover-title,
+  .cover.doors-open .cover-emblem{ opacity:0; pointer-events:none; }
+
+  /* ============ HERO ============ */
+  .hero{
+    position:relative; min-height:100vh; min-height:100svh;
+    display:flex; align-items:center; justify-content:center;
+    text-align:center; padding:8vh 7vw; z-index:1;
+  }
+
+  .welcome-msg{
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    padding:0 9vw;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:clamp(1.25rem, 4.6vw, 1.9rem);
+    line-height:1.6;
+    color:var(--rose-deep);
+    opacity:0; z-index:2;
+    background:var(--cream);
+  }
+  .welcome-msg.show{ animation: welcomeSeq 4.2s ease forwards; }
+  @keyframes welcomeSeq{
+    0%{ opacity:0; transform:translateY(12px) scale(0.98); filter:blur(2px); }
+    18%{ opacity:1; transform:translateY(0) scale(1); filter:blur(0); }
+    78%{ opacity:1; transform:translateY(0) scale(1); filter:blur(0); }
+    100%{ opacity:0; transform:translateY(-12px) scale(0.98); filter:blur(2px); }
+  }
+
+  .hero-names{ opacity:0; transition: opacity 1.1s ease; }
+  .hero-names.show{ opacity:1; }
+
+  .eyebrow{
+    font-style:italic; font-size:0.9rem;
+    letter-spacing:0.3em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:0.9rem;
+  }
+
+  .hero-names h1{ font-size:clamp(2.6rem, 9vw, 4.6rem); line-height:1.05; color:var(--rose-deep); }
+  .hero-names .name-part{
+    display:inline-block; opacity:0; transform:translateY(8px);
+    transition:opacity 0.9s ease, transform 0.9s ease;
+  }
+  .hero-names.show .name-part{ opacity:1; transform:translateY(0); }
+  .hero-names.show .name-part.two{ transition-delay:0.25s; }
+  .hero-names .amp{
+    font-style:italic; color:var(--gold);
+    font-size:0.65em; display:inline-block; margin:0 0.18em;
+  }
+
+  .hero-sub{ margin-top:1rem; font-style:italic; color:var(--ink-soft); font-size:1.05rem; }
+
+  .scroll-hint{
+    margin-top:2.6rem; font-size:0.78rem;
+    letter-spacing:0.2em; text-transform:uppercase;
+    color:var(--ink-soft);
+    animation: bob 2.2s ease-in-out infinite;
+  }
+  @keyframes bob{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(6px); } }
+
+  /* ============ SECTIONS ============ */
+  section.reveal{
+    position:relative; min-height:100vh; min-height:100svh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:10vh 7vw;
+    opacity:0; transform:translateY(32px);
+    transition: opacity 1.1s ease, transform 1.1s ease;
+    z-index:1;
+  }
+  section.reveal.in-view{ opacity:1; transform:translateY(0); }
+
+  .frame-corner{ position:absolute; width:42px; height:42px; opacity:0.8; }
+  .frame-corner svg{ width:100%; height:100%; }
+  .frame-corner path{ fill:none; stroke:var(--gold); stroke-width:1; }
+  .frame-corner circle{ fill:var(--rose); }
+  .frame-corner.tl{ top:26px; left:26px; }
+  .frame-corner.tr{ top:26px; right:26px; transform:scaleX(-1); }
+  .frame-corner.bl{ bottom:26px; left:26px; transform:scaleY(-1); }
+  .frame-corner.br{ bottom:26px; right:26px; transform:scale(-1,-1); }
+
+  .divider{
+    width:64px; height:1px;
+    background:linear-gradient(90deg, transparent, var(--gold), var(--rose), var(--gold), transparent);
+    margin:1.5rem auto;
+  }
+
+  .date-big{ font-size:clamp(2.3rem, 7vw, 3.6rem); letter-spacing:0.03em; color:var(--rose-deep); }
+  .date-sub{ margin-top:0.6rem; font-style:italic; color:var(--ink-soft); letter-spacing:0.06em; }
+  .time-row{ display:flex; gap:2.2rem; margin-top:1.6rem; flex-wrap:wrap; justify-content:center; }
+  .time-chip{
+    padding:0.7em 1.4em;
+    border:1px solid var(--gold-soft);
+    background:rgba(199,154,61,0.06);
+    border-radius:999px;
+    font-size:0.85rem; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--ink);
+  }
+  .time-chip b{ color:var(--rose-deep); font-weight:500; }
+
+  .map-card{
+    width:min(320px, 78vw); aspect-ratio:1/1;
+    border-radius:16px; margin-top:1.6rem;
+    position:relative; overflow:hidden;
+    background:
+      repeating-linear-gradient(0deg, rgba(184,76,93,0.07) 0 1px, transparent 1px 32px),
+      repeating-linear-gradient(90deg, rgba(184,76,93,0.07) 0 1px, transparent 1px 32px),
+      var(--paper);
+    border:1px solid var(--gold-soft);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .pin{ position:relative; width:26px; height:26px; }
+  .pin::before{
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(160deg, var(--rose), var(--rose-deep));
+    border-radius:50% 50% 50% 0; transform:rotate(-45deg);
+    box-shadow:0 3px 8px rgba(0,0,0,0.25);
+  }
+  .pin-ring{
+    position:absolute; top:50%; left:50%; width:26px; height:26px;
+    border:1px solid var(--rose);
+    border-radius:50%; transform:translate(-50%,-50%);
+    animation: pinPulse 2.4s ease-out infinite;
+  }
+  @keyframes pinPulse{
+    0%{ transform:translate(-50%,-50%) scale(0.6); opacity:0.7; }
+    100%{ transform:translate(-50%,-50%) scale(2.6); opacity:0; }
+  }
+  .venue-name{ margin-top:1.6rem; font-size:1.5rem; color:var(--rose-deep); }
+  .venue-address{ margin-top:0.5rem; color:var(--ink-soft); font-style:italic; max-width:340px; line-height:1.5; }
+  .btn{
+    display:inline-block; margin-top:1.6rem;
+    padding:0.7em 1.8em;
+    border:1px solid var(--gold);
+    color:var(--ink);
+    text-decoration:none;
+    letter-spacing:0.14em; text-transform:uppercase;
+    font-size:0.8rem; border-radius:999px;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+  .btn:active{ background:linear-gradient(90deg, var(--gold), var(--rose)); color:#fff; border-color:transparent; }
+
+  .parents-wrap{ display:flex; gap:3.6rem; flex-wrap:wrap; justify-content:center; margin-top:1.6rem; }
+  .parent-col .label{
+    font-size:0.76rem; letter-spacing:0.2em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:0.5rem;
+  }
+  .parent-col .names{ font-family:'Cormorant Garamond', serif; font-size:1.5rem; color:var(--rose-deep); }
+
+  .closing{ cursor:pointer; }
+  .closing-msg{ max-width:460px; font-size:1.12rem; line-height:1.75; color:var(--ink); }
+  .closing .rose-sprig{ width:80px; height:80px; margin:0 auto 1.2rem; }
+  .closing-sign{
+    margin-top:1.2rem;
+    font-family:'Tangerine', cursive;
+    font-size:2.8rem;
+    color:var(--rose-deep);
+  }
+  .close-hint{
+    margin-top:2.2rem; font-size:0.76rem;
+    letter-spacing:0.2em; text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .close-hint .tap-dot{
+    display:block; width:8px; height:8px;
+    margin:10px auto 0; border-radius:50%;
+    background:var(--rose);
+    animation: pulseDot 1.8s ease-in-out infinite;
+  }
+
+  @media (max-width:480px){
+    .parents-wrap{ gap:2.2rem; }
+    .time-row{ gap:1.2rem; }
+  }
+</style>
+</head>
+<body class="locked">
+
+<!-- reusable rose petal path, referenced via <use> -->
+<svg class="defs-only" aria-hidden="true">
+  <defs>
+    <path id="petal" d="M50,50 C46,32 32,24 18,27 C28,36 40,46 50,50 Z"/>
+  </defs>
+</svg>
+
+<!-- ============ COVER / DOORS ============ -->
+<div class="cover" id="cover">
+  <div class="door door-left">
+    <div class="door-inner"></div>
+    <div class="door-corner tl"><svg viewBox="0 0 36 36"><path d="M2,34 C2,15 15,2 34,2"/></svg></div>
+    <div class="door-corner bl"><svg viewBox="0 0 36 36"><path d="M2,34 C2,15 15,2 34,2"/></svg></div>
+    <svg class="door-vine" viewBox="0 0 200 400" preserveAspectRatio="none">
+      <path d="M192,392 C150,372 128,332 126,300 C122,342 96,352 66,342 C96,330 106,300 98,268"/>
+      <path d="M126,300 C108,290 98,270 94,250"/>
+      <path d="M126,300 C138,284 146,266 144,246"/>
+      <path d="M98,268 C88,254 90,234 82,220"/>
+      <path d="M98,268 C110,256 116,238 110,220"/>
+      <circle class="leaf-fill" cx="144" cy="246" r="4"/>
+      <circle class="leaf-fill" cx="82" cy="220" r="4"/>
+      <circle class="leaf-fill" cx="110" cy="220" r="4"/>
+      <path d="M192,18 C150,38 128,78 126,108 C122,68 96,58 66,68 C96,78 106,108 98,138"/>
+      <path d="M126,108 C112,120 104,138 106,158"/>
+      <circle class="leaf-fill" cx="106" cy="160" r="3.6"/>
+    </svg>
+    <svg class="door-rose" viewBox="0 0 100 100" style="top:64%; left:70%;">
+      <use href="#petal" class="petal-outer" transform="rotate(0 50 50)"/>
+      <use href="#petal" class="petal-outer" transform="rotate(60 50 50)"/>
+      <use href="#petal" class="petal-outer" transform="rotate(120 50 50)"/>
+      <use href="#petal" class="petal-outer" transform="rotate(180 50 50)"/>
+      <use href="#petal" class="petal-outer" transform="rotate(240 50 50)"/>
+      <use href="#petal" class="petal-outer" transform="rotate(300 50 50)"/>
+      <circle class="petal-center" cx="50" cy="50" r="8"/>
+    </svg>
+    <svg class="door-rose" viewBox="0 0 100 100" style="top:8%; left:26%; width:22px; height:22px;">
+      <use href="#petal" class="petal-inner" transform="rotate(0 50 50)"/>
+      <use href="#petal" class="petal-inner" transform="rotate(60 50 50)"/>
+      <use href="#petal" class="petal-inner" transform="rotate(120 50 50)"/>
+      <use href="#petal" class="petal-inner" transform="rotate(180 50 50)"/>
+      <use href="#petal" class="petal-inner" transform="rotate(240 50 50)"/>
+      <use href="#petal" class="petal-inner" transform="rotate(300 50 50)"/>
+      <circle class="petal-center" cx="50" cy="50" r="8"/>
+    </svg>
+  </div>
+  <div class="door door-right">
+    <div class="door-inner"></div>
+    <div class="door-corner tr"><svg viewBox="0 0 36 36"><path d="M2,34 C2,15 15,2 34,2"/></svg></div>
+    <div class="door-corner br"><svg viewBox="0 0 36 36"><path d="M2,34 C2,15 15,2 34,2"/></svg></div>
+    <svg class="door-vine" viewBox="0 0 200 400" preserveAspectRatio="none">
+      <path d="M8,392 C50,372 72,332 74,300 C78,342 104,352 134,342 C104,330 94,300 102,268"/>
+      <path d="M74,300 C92,290 102,270 106,250"/>
+      <path d="M74,300 C62,284 54,266 56,246"/>
+      <path d="M102,268 C112,254 110,234 118,220"/>
+      <path d="M102,268 C90,256 84,238 90,220"/>
+      <circle class="leaf-fill" cx="56" cy="246" r="4"/>
+      <circle class="leaf-fill" cx="118" cy="220" r="4"/>
+      <circle class="leaf-fill" cx="90" cy="220" r="4"/>
+      <path d="M8,18 C50,38 72,78 74,108 C78,68 104,58 134,68 C104,78 94,108 102,138"/>
+      <path d="M74,108 C88,120 96,138 94,158"/>
+      <circle class="leaf-fill" cx="94" cy="160" r="3.6"/>
+    </svg>
+    <svg class="door-rose" viewBox="0 0 100 100" style="top:64%; left:12%;">
+      <use href="#petal" class="petal-outer" transform="rotate(0 50 50)"/>
+      <use href="#petal" class="petal-outer" transform="rotate(60 50 50)"/>
+      <use href="#petal" class="petal-outer" transform="rotate(120 50 50)"/>
+      <use href="#petal" class="petal-outer" transform="rotate(180 50 50)"/>
+      <use href="#petal" class="petal-outer" transform="rotate(240 50 50)"/>
+      <use href="#petal" class="petal-outer" transform="rotate(300 50 50)"/>
+      <circle class="petal-center" cx="50" cy="50" r="8"/>
+    </svg>
+    <svg class="door-rose" viewBox="0 0 100 100" style="top:8%; left:56%; width:22px; height:22px;">
+      <use href="#petal" class="petal-inner" transform="rotate(0 50 50)"/>
+      <use href="#petal" class="petal-inner" transform="rotate(60 50 50)"/>
+      <use href="#petal" class="petal-inner" transform="rotate(120 50 50)"/>
+      <use href="#petal" class="petal-inner" transform="rotate(180 50 50)"/>
+      <use href="#petal" class="petal-inner" transform="rotate(240 50 50)"/>
+      <use href="#petal" class="petal-inner" transform="rotate(300 50 50)"/>
+      <circle class="petal-center" cx="50" cy="50" r="8"/>
+    </svg>
+  </div>
+
+  <div class="cover-title">Nişanımıza Davetlisiniz</div>
+
+  <div class="cover-emblem" id="sealEmblem">
+    <div class="ring"></div>
+    <svg class="rose-big" viewBox="0 0 100 100">
+      <use href="#petal" class="petal-outer" transform="rotate(0 50 50)" style="animation-delay:0.1s"/>
+      <use href="#petal" class="petal-outer" transform="rotate(60 50 50)" style="animation-delay:0.25s"/>
+      <use href="#petal" class="petal-outer" transform="rotate(120 50 50)" style="animation-delay:0.4s"/>
+      <use href="#petal" class="petal-outer" transform="rotate(180 50 50)" style="animation-delay:0.55s"/>
+      <use href="#petal" class="petal-outer" transform="rotate(240 50 50)" style="animation-delay:0.7s"/>
+      <use href="#petal" class="petal-outer" transform="rotate(300 50 50)" style="animation-delay:0.85s"/>
+      <use href="#petal" class="petal-inner" transform="rotate(30 50 50) scale(0.6) translate(28 28)" style="animation-delay:1.1s"/>
+      <use href="#petal" class="petal-inner" transform="rotate(90 50 50) scale(0.6) translate(28 28)" style="animation-delay:1.2s"/>
+      <use href="#petal" class="petal-inner" transform="rotate(150 50 50) scale(0.6) translate(28 28)" style="animation-delay:1.3s"/>
+      <use href="#petal" class="petal-inner" transform="rotate(210 50 50) scale(0.6) translate(28 28)" style="animation-delay:1.4s"/>
+      <use href="#petal" class="petal-inner" transform="rotate(270 50 50) scale(0.6) translate(28 28)" style="animation-delay:1.45s"/>
+      <use href="#petal" class="petal-inner" transform="rotate(330 50 50) scale(0.6) translate(28 28)" style="animation-delay:1.48s"/>
+      <circle class="petal-center" cx="50" cy="50" r="7"/>
+    </svg>
+  </div>
+
+  <div class="cover-label" id="coverLabel">
+    Davetiyeyi Açmak İçin Dokunun
+    <span class="tap-dot"></span>
+  </div>
+</div>
+
+<!-- ============ CONTENT ============ -->
+<main id="main">
+
+  <section class="hero" id="hero">
+    <div class="welcome-msg" id="welcomeMsg">İki kalbin aynı yola çıktığı bu güzel günde, sevginizi ve dualarınızı yanımızda hissetmek isteriz…</div>
+    <div class="hero-names" id="heroNames">
+      <p class="eyebrow">Nişanlanıyoruz</p>
+      <h1><span class="name-part one">Merve</span><span class="amp">&amp;</span><span class="name-part two">Mehmet</span></h1>
+      <p class="hero-sub">Sizi de bu mutluluğa ortak etmek isteriz</p>
+      <div class="scroll-hint">Aşağı kaydırın ↓</div>
+    </div>
+  </section>
+
+  <section class="reveal" id="dateSection">
+    <div class="frame-corner tl"><svg viewBox="0 0 42 42"><path d="M2,40 C2,17 17,2 40,2"/><circle cx="40" cy="2" r="2.4"/></svg></div>
+    <div class="frame-corner tr"><svg viewBox="0 0 42 42"><path d="M2,40 C2,17 17,2 40,2"/><circle cx="40" cy="2" r="2.4"/></svg></div>
+    <div class="frame-corner bl"><svg viewBox="0 0 42 42"><path d="M2,40 C2,17 17,2 40,2"/><circle cx="40" cy="2" r="2.4"/></svg></div>
+    <div class="frame-corner br"><svg viewBox="0 0 42 42"><path d="M2,40 C2,17 17,2 40,2"/><circle cx="40" cy="2" r="2.4"/></svg></div>
+    <p class="eyebrow">Tarihi Kaydedin</p>
+    <h2 class="date-big">31.08.2026</h2>
+    <p class="date-sub">Pazartesi</p>
+    <div class="time-row">
+      <span class="time-chip">Başlangıç <b>19:00</b></span>
+      <span class="time-chip">Bitiş <b>23:00</b></span>
+    </div>
+    <div class="divider"></div>
+    <p class="date-sub">Nişan törenimize bekleriz</p>
+  </section>
+
+  <section class="reveal" id="locationSection">
+    <div class="frame-corner tl"><svg viewBox="0 0 42 42"><path d="M2,40 C2,17 17,2 40,2"/><circle cx="40" cy="2" r="2.4"/></svg></div>
+    <div class="frame-corner tr"><svg viewBox="0 0 42 42"><path d="M2,40 C2,17 17,2 40,2"/><circle cx="40" cy="2" r="2.4"/></svg></div>
+    <div class="frame-corner bl"><svg viewBox="0 0 42 42"><path d="M2,40 C2,17 17,2 40,2"/><circle cx="40" cy="2" r="2.4"/></svg></div>
+    <div class="frame-corner br"><svg viewBox="0 0 42 42"><path d="M2,40 C2,17 17,2 40,2"/><circle cx="40" cy="2" r="2.4"/></svg></div>
+    <p class="eyebrow">Konum</p>
+    <div class="map-card">
+      <div class="pin-ring"></div>
+      <div class="pin"></div>
+    </div>
+    <h2 class="venue-name">Optimal Şube</h2>
+    <p class="venue-address">Yıldırım Beyazıt Mah. Sivas Bulvarı No:228 Kat:-1</p>
+    <a class="btn" href="https://maps.google.com/?q=Yıldırım+Beyazıt+Mah.+Sivas+Bulvarı+No:228+Optimal+Şube" target="_blank" rel="noopener">Yol Tarifi Al</a>
+  </section>
+
+  <section class="reveal" id="parentsSection">
+    <div class="frame-corner tl"><svg viewBox="0 0 42 42"><path d="M2,40 C2,17 17,2 40,2"/><circle cx="40" cy="2" r="2.4"/></svg></div>
+    <div class="frame-corner tr"><svg viewBox="0 0 42 42"><path d="M2,40 C2,17 17,2 40,2"/><circle cx="40" cy="2" r="2.4"/></svg></div>
+    <div class="frame-corner bl"><svg viewBox="0 0 42 42"><path d="M2,40 C2,17 17,2 40,2"/><circle cx="40" cy="2" r="2.4"/></svg></div>
+    <div class="frame-corner br"><svg viewBox="0 0 42 42"><path d="M2,40 C2,17 17,2 40,2"/><circle cx="40" cy="2" r="2.4"/></svg></div>
+    <p class="eyebrow">Aileler</p>
+    <div class="parents-wrap">
+      <div class="parent-col">
+        <p class="label">Merve'nin Ailesi</p>
+        <p class="names">Nazif &amp; İkbal Erzurumlu</p>
+      </div>
+      <div class="parent-col">
+        <p class="label">Mehmet'in Ailesi</p>
+        <p class="names">İlhan &amp; Nurdan Arlı</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal closing" id="closingSection">
+    <svg class="rose-sprig" viewBox="0 0 100 100">
+      <use href="#petal" class="petal-outer" transform="rotate(0 50 50)"/>
+      <use href="#petal" class="petal-outer" transform="rotate(60 50 50)"/>
+      <use href="#petal" class="petal-outer" transform="rotate(120 50 50)"/>
+      <use href="#petal" class="petal-outer" transform="rotate(180 50 50)"/>
+      <use href="#petal" class="petal-outer" transform="rotate(240 50 50)"/>
+      <use href="#petal" class="petal-outer" transform="rotate(300 50 50)"/>
+      <use href="#petal" class="petal-inner" transform="rotate(30 50 50) scale(0.6) translate(28 28)"/>
+      <use href="#petal" class="petal-inner" transform="rotate(90 50 50) scale(0.6) translate(28 28)"/>
+      <use href="#petal" class="petal-inner" transform="rotate(150 50 50) scale(0.6) translate(28 28)"/>
+      <use href="#petal" class="petal-inner" transform="rotate(210 50 50) scale(0.6) translate(28 28)"/>
+      <use href="#petal" class="petal-inner" transform="rotate(270 50 50) scale(0.6) translate(28 28)"/>
+      <use href="#petal" class="petal-inner" transform="rotate(330 50 50) scale(0.6) translate(28 28)"/>
+      <circle class="petal-center" cx="50" cy="50" r="7"/>
+    </svg>
+    <p class="closing-msg">Bir ömür sürecek bu güzel yolculuğun ilk adımında, sevginizle ve varlığınızla yanımızda olmanızı dileriz. Nişanımızda sizleri aramızda görmekten büyük mutluluk duyarız.</p>
+    <p class="closing-sign">Merve &amp; Mehmet</p>
+    <p class="close-hint">Kapatmak İçin Dokunun<span class="tap-dot"></span></p>
+  </section>
+
+</main>
+
+<style>
+  .rose-sprig .petal-outer{ fill:var(--rose-deep); opacity:0.9; }
+  .rose-sprig .petal-inner{ fill:var(--rose-light); opacity:0.95; }
+  .rose-sprig .petal-center{ fill:var(--gold); }
+</style>
+
+<script>
+  var cover = document.getElementById('cover');
+  var seal = document.getElementById('sealEmblem');
+  var coverLabel = document.getElementById('coverLabel');
+  var coverTitle = document.querySelector('.cover-title');
+  var welcomeMsg = document.getElementById('welcomeMsg');
+  var heroNames = document.getElementById('heroNames');
+  var closingSection = document.getElementById('closingSection');
+  var isOpen = false;
+  var animating = false;
+
+  function openDoors(){
+    if(isOpen || animating) return;
+    animating = true;
+    seal.classList.add('hide');
+    coverLabel.style.opacity = 0;
+    coverTitle.style.opacity = 0;
+
+    setTimeout(function(){ cover.classList.add('doors-open'); }, 200);
+
+    setTimeout(function(){
+      cover.classList.add('cover-hidden');
+      document.body.classList.remove('locked');
+      isOpen = true;
+      animating = false;
+      playWelcomeSequence();
+    }, 200 + 1600);
+  }
+
+  function playWelcomeSequence(){
+    welcomeMsg.classList.add('show');
+    setTimeout(function(){ heroNames.classList.add('show'); }, 2600);
+  }
+
+  function closeDoors(){
+    if(!isOpen || animating) return;
+    animating = true;
+    document.body.classList.add('locked');
+    cover.classList.remove('cover-hidden');
+
+    requestAnimationFrame(function(){ cover.classList.remove('doors-open'); });
+
+    setTimeout(function(){
+      seal.classList.remove('hide');
+      coverLabel.style.opacity = 1;
+      coverTitle.style.opacity = 1;
+      window.scrollTo(0, 0);
+      welcomeMsg.classList.remove('show');
+      heroNames.classList.remove('show');
+      isOpen = false;
+      animating = false;
+    }, 1600);
+  }
+
+  cover.addEventListener('click', openDoors);
+  closingSection.addEventListener('click', closeDoors);
+
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting) entry.target.classList.add('in-view');
+      });
+    }, { threshold: 0.28 });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in-view'); });
+  }
+</script>
+
+</body>
+</html>
